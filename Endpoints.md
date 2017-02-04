@@ -1,4 +1,5 @@
 Here are the possible endpoints available in this API:
+
 *Note: **ALL** headers require authentication tokens to be passed in the `Authorization: Bearer` schema, unless specified.*
 ***
 # Authenticate
