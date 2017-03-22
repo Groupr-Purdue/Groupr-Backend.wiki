@@ -1,147 +1,135 @@
 Here are the possible endpoints available in this API:
 
-*Note: ALL headers require authentication tokens to be passed in the `Authorization: Bearer` schema, unless specified.*
+*Note: ALL headers require authentication tokens to be passed in the `Authorization:` schema, unless specified.*
 ***
 # Authenticate
-- **`GET authenticate/`**
-    - Description: *Checks that the token is valid and the user therefore authenticated.*
-    - Request: `none`
-    - Response: 
-    ```
-    {
-        result: true
-    }
-    ```
-- **`POST authenticate/`**
+- **`POST /login/`**
     - Authentication: *not required.*
-    - Description: *Authenticate a username-password combination and return a valid token for future API requests.*
+    - Description: *Authenticate a career_account-password combination and return a valid token for future API requests.*
     - Request: 
-    ```
+    ```json
     {
-        username: <username>,
-        password: <password>
+        "career_account": "username",
+        "password": "password"
     }
     ```
     - Response: 
     ```
     {
-        result: <authentication API token>
+       "career_account": <career_account>,
+       "email": <email>,
+       "first_name": <first_name>,
+       "id": <id>,
+       "last_name": <last_name>,
+       "token": <token>
     }
     ```
-- **`PATCH authenticate/`**
-    - Description: *Exchanges and re-authenticates the user, returning a new valid token.*
+- **`DELETE /logout/`**
+    - Description: *Invalidates the authentication token*
     - Request: `none`
     - Response: 
     ```
     {
-        result: <authentication API token>
-    }
-    ```
-- **`DELETE authenticate/`**
-    - Description: *Revokes the authentication token, thereby invalidating all tokens issued for this user currently.*
-    - Request: `none`
-    - Response: 
-    ```
-    {
-        result: true
+        "success": "User logged out"
     }
     ```
 # Users
-- **`GET user/@username`**
-    - Description: *Get personal details (excluding password and modification) of the `@username` given.*
-    - Request: `none`
-    - Response: 
-    ```
-    {
-        result: {
-            username: <username>,
-            name: <full name>,
-            careerid: <Purdue Career Account ID>
-        }
-    }
-    ```
-- **`POST user/@username`**
+- **`POST /register`**
     - Authentication: *not required.*
-    - Description: *Create a new user with the provided information.*
+    - Description: *Register a new user.*
     - Request: 
     ```
     {
-        username: <username>,
+        career_account: <career_account>,
         password: <password>,
-        name: <full name>,
-        careerid: <Purdue Career Account ID>
+        first_name: <first_name>,
+        last_name: <last_name>
     }
     ```
     - Response:
     ```
     {
-        result: {
-            username: <username>,
-            name: <full name>,
-            careerid: <Purdue Career Account ID>
-        }
+       "career_account": <career_account>,
+       "email": <email>,
+       "first_name": <first_name>,
+       "id": <id>,
+       "last_name": <last_name>,
+       "token": <token>
     }
     ```
-- **`PATCH user/@username`**
-    - Description: *Update a user's name, password, or Career Account ID. At least one field is required, but any can be provided together.*
-    - Request: 
-    ```
-    {
-        password: <password>,
-        name: <full name>,
-        careerid: <Purdue Career Account ID>
-    }
-    ```
+
+- **`GET /users`**
+    - Authentication: *not required.*
+    - Description: *Retrieve ALL existing users in the system and their information.*
+    - Request: `none`
     - Response: 
     ```
-    {
-        result: {
-            username: <username>,
-            name: <full name>,
-            careerid: <Purdue Career Account ID>
-        }
-    }
+        [
+            {
+                "career_account": <career_account>,
+                "first_name": <first_name>,
+                "id": <id>,
+                "last_name": <last_name>
+            },
+            {
+                "career_account": <career_account>,
+                "first_name": <first_name>,
+                "id": <id>,
+                "last_name": <last_name>
+            },
+            ...
+        ]
     ```
-- **`DELETE user/@username`**
-    - Description: *Deletes the given user.*
+- **`GET /users/:id`**
+    - Description: *Get details of a user given an :id*
     - Request: `none`
     - Response: 
     ```
     {
-        result: <true or false>
+        "career_account": <career_account>,
+        "first_name": <first_name>,
+        "id": <id>,
+        "last_name": <last_name>
     }
     ```
-- **`GET user/me`**
+- **`PATCH users/:id`**
+    - Description: *Update a user's career_account, password, first_name, or last_name. At least one field is required, but any can be provided together.*
+    - Request: 
+    ```
+    {
+        career_account: <career_account>,
+        password: <password>,
+        first_name: <first_name>,
+        last_name: <last_name>
+    }
+    ```
+    - Response: 
+    ```
+    {
+       "career_account": <career_account>,
+       "email": <email>,
+       "first_name": <first_name>,
+       "id": <id>,
+       "last_name": <last_name>,
+       "token": <token>
+    }
+    ```
+- **`DELETE users/:id`**
+    - Description: *Deletes the given user.*
+    - Request: `none`
+    - Response: `none`
+    - Status 204 No Content
+- **`GET /me`**
     - Description: *Convenience endpoint for retrieving the current user's information.*
     - Request: `none`
     - Response: 
     ```
     {
-        result: {
-            username: <username>,
-            name: <full name>,
-            careerid: <Purdue Career Account ID>
-        }
-    }
-    ```
-- **`GET users`**
-    - Description: *Retrieve ALL existing users in the system and their information.*
-    - Request: `none`
-    - Response: 
-    ```
-    {
-        result: [
-            {
-                username: <username>,
-                name: <full name>,
-                careerid: <Purdue Career Account ID>
-            },
-            {
-                username: <username>,
-                name: <full name>,
-                careerid: <Purdue Career Account ID>
-            },
-            ...
-        ]
+       "career_account": <career_account>,
+       "email": <email>,
+       "first_name": <first_name>,
+       "id": <id>,
+       "last_name": <last_name>,
+       "token": <token>
     }
     ```
